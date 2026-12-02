@@ -1,0 +1,10 @@
+v0.5.1 — artifact event diagnostics
+- Corrected PluginEventListener import.
+- Uses a dedicated Ghidra private database event queue with 100 ms buffering, explicit flushing before status and end.
+- Classifies event types by Java numeric event ID, not string conversion; explicitly casts ProgramChangeRecord and Symbol.
+- Tracks callback batch counts, all raw record counts/types, program modification count delta and whether domain events are enabled.
+- Flags silent event/snapshot mismatches as partial. NET changes remain valid evidence; live event counts may be incomplete. Do not pool pilot telemetry with formal sessions.
+- Existing logs preserved; re-export old sessions to see new quality flags. No retrospective invention of events.
+- Close Ghidra, replace reallm_toolkit, restart. Run a NEW pilot (TEST002), rename a variable and add a function comment, then TrackingStatus. Expected nonzero raw records and DB events. If either remains zero, send status and session CSV; exact cause remains unconfirmed until live validation.
+- The navigation/dwell measurements are unchanged.
+- Eight automated tests using mocks and synthetic logs pass; not yet live-tested.

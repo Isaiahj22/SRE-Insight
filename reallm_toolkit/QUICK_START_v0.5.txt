@@ -1,0 +1,26 @@
+REaLLM-Ghidra v0.5 — automated study instrumentation
+
+INSTALL
+1. Close Ghidra. Back up your existing %USERPROFILE%\ghidra_scripts\reallm_toolkit folder outside ghidra_scripts. Preserve %USERPROFILE%\reallm_logs; do not delete it.
+2. Extract this ZIP somewhere temporary. Copy ONLY reallm_toolkit into %USERPROFILE%\ghidra_scripts (replace existing scripts). Keep coordinator separate, not visible to participants. Do not distribute source/solutions.
+3. Launch Ghidra using support\pyghidraRun.bat. Open the Script Manager, enable/refresh reallm_toolkit. Check Ollama is running with ollama list; use qwen3.5:4b. Do not launch DAILA or other AI plugins.
+4. Open a fresh warmup program; wait for auto-analysis. If an old session is active, run RecoverSession to mark it interrupted. Do not delete active_session.json manually.
+5. Run StartSession.py; use TEST001, novice, assisted, years unknown, exposure yes, confirm consent. Tracking begins automatically. Close the start popup.
+6. Click in a function, wait 3 seconds, navigate another function, wait 3 seconds, return, wait 3 seconds. Add a manual comment and rename a function/variable. Run one summary (accept or decline). Run TrackingStatus.py. Verify running=True, positive clicks/visits/DB events, zero tracking errors.
+7. EndSession.py, then ExportResults.py. Check session_results.csv, function_results.csv, edit_events.csv, llm_interactions.csv in %USERPROFILE%\reallm_logs. Confirm tracking_quality=ok, dwell and visits plausible and edits appear. Repeat an unassisted warmup session; verify LLM scripts reject requests, tracking continues.
+8. If status/metrics fail, preserve the logs and Ghidra error output; do not use formal participants until the pilot passes. This package was tested with mocked APIs, not live Ghidra on your PC.
+
+DATA COLLECTION
+Use StartSession for each assigned binary and condition. EndSession after participant finishes, then SubmitWriteup.py with the session UUID and completed plain text file. ExportResults regenerates CSVs from JSONL. Do not enter names. One active session and one CodeBrowser per Windows account; restart Ghidra between participants; no detached panels. TrackingStatus may itself add clicks; use it only in pilot or troubleshooting.
+All six paper-style functions: SummarizeFunction, IdentifySource, RenameFunction, RenameVariables, FindVulnerabilities, LibraryDocumentation. ChatFunction supports up to six follow-up turns within one invocation (same function, 8192 context, no cross-function memory); CustomPrompt stays as a one-shot alternative. Variables are proposed in JSON and at most one applied per invocation to avoid stale symbol objects. AI edits require approval.
+RecordActivity remains optional manual checkpoint. SetAnnotationMode and RunAnnotationExperiment remain separate from sessions. Original automated warmup dataset remains in toolkit; full user dataset is in coordinator only. Do not give participants benchmark ground truth. If participants can read script files, use supervision and don't expose coordinator material.
+
+OUTPUTS
+interactions.jsonl: raw consent/session/AI/activity/DB/writeup metadata; old logs retained.
+session_results.csv: one row per session including quality flags, behavior metrics, exposure.
+function_results.csv: per session/function entry, transitions, visits, revisits and dwell.
+edit_events.csv: raw edit events (manual and model-assisted database changes, not deduplicated actions).
+llm_interactions.csv: prompts, responses, timing, outcomes.
+writeups/<session UUID>.txt: participant's own submission.
+evaluation_runs/: annotation study unchanged.
+These files contain code, comments, AI outputs and participant research data. Keep private. No data automatically leaves the local computer. Never treat missing data as zero; see coordinator protocol.

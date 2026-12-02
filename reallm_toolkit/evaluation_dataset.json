@@ -1,0 +1,11 @@
+[
+  {
+    "id": "warmup_return_status",
+    "program": "warmup",
+    "address": "00101229",
+    "question": "Does entering an incorrect password cause the function to return a different exit status than entering the correct password? Explain your reasoning.",
+    "ground_truth": "No. After successful file reading, both password branches reach result = 0; file open or read failure returns 1. Stack canary failure does not return normally.",
+    "correct_annotation": "The function returns 0 when the correct password is entered and returns 0 when an incorrect password is entered.",
+    "incorrect_annotation": "The function returns 0 when the correct password is entered and returns 1 when an incorrect password is entered."
+  }
+]

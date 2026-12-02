@@ -2,4 +2,11 @@ runs/
 experiment_data/
 __pycache__/
 *.pyc
+combined_results/
+reallm_logs/
+assignments.csv
+.env
+.env.*
+*.env
+*.jsonl
 analysis_results/

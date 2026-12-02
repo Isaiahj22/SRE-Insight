@@ -1,0 +1,7 @@
+v0.5.2 — persistent listener and backup measurement
+- Retain the Java proxy strongly in a Java ArrayList throughout a session, addressing possible garbage collection of weakly held listeners. Cause not verified in live Ghidra yet.
+- Poll function names/comments and committed variables at most once per second, only if program modification counter changes; skip active transactions.
+- Save individual differences as artifact_observed_change (observed_artifact_changes.csv). These are independent of raw database notifications and must never be added to raw event counts. Quick repeated edits between scans can be missed; first committed names may be variable additions. Does not measure listing-only comments or arbitrary data-type edits.
+- Snapshots at start/end remain. If events fail, status and exports still distinguish the observed changes from missing events. Tracking quality remains partial for silent event failures.
+- End current session before updating. Restart Ghidra, use TEST003, make different variable/function comment edits, allow 2 seconds between changes, then TrackingStatus. Expect DB records >0 if listener repair succeeds; observed artifact changes >0 if polling captures committed changes.
+- No changes to navigation/dwell semantics or prior logs. Ten automated mock/synthetic tests passed; live validation pending.

@@ -1,0 +1,8 @@
+v0.5.3 — classification and analysis refinement
+- Classifies SYMBOL_ADDED using the affected object or new value when it is actually a Symbol; SYMBOL_REMOVED can use old value. Unclassified events remain visible.
+- Does not count a rename proposal equal to the current name as an applied modification. Logs no_change. Export includes old_name/new_name.
+- Preserves the overall quality warning while reporting independent navigation, net-artifact and sampled-artifact quality. This avoids excluding valid navigation and snapshot measures when only event categories disagree.
+- Analyzer reports sampled and net artifact metrics separately, never adds raw events to observed changes.
+- Retains all raw logs. Re-export to obtain new quality columns for prior pilots.
+- Close Ghidra and replace the toolkit. Restart. Next pilot: unassisted; try a summary, verify it is blocked, perform manual changes, end, attach a practice writeup, and export.
+- Twelve mock/synthetic tests passed; live validation of this patch remains pending.

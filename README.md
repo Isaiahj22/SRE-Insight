@@ -1,10 +1,27 @@
-# REaLLM-Ghidra — Docker experiment environment
-Toolkit 0.5.4-docker7 | Ghidra 12.2 | Java 25 | Ubuntu 24.04 base / Python 3.12
+# SRE-Insight
 
-This packages the Ghidra implementation separately from the original paper's IDA
-environment. The Windows toolkit was piloted on warmup. The container is a new,
-not-yet-live-tested environment: do NOT enroll participants until the checklist
-below passes. No DAILA backend or IDA license required.
+SRE-Insight is a Ghidra-based framework for studying human–LLM collaboration in software reverse engineering.
+
+This project reproduces and extends the experimental infrastructure developed for *Decompiling the Synergy: An Empirical Study of Human–LLM Teaming in Software Reverse Engineering* (Basque et al., NDSS 2026).
+
+## Project Contributions
+
+- Ghidra-based implementation of the original study's AI-assisted reverse engineering features.
+- Local LLM integration through Ollama.
+- Automated collection of analyst behavior and AI interactions.
+- Extended measurements for AI reliability, suggestion acceptance, and tracking quality.
+- Docker-based experimental environment.
+- Automated generation of Excel review workbooks and HTML analysis reports.
+
+## Original Research
+
+This project is an independent implementation inspired by the original REaLLM study. It uses the original study's challenge binaries while replacing its IDA Pro-based experimental infrastructure with Ghidra.
+
+- [Original Research Paper](https://www.zionbasque.com/files/papers/dec-synergy-study.pdf)
+- [Original Study Repository](https://github.com/mahaloz/dec-synergy-study)
+- [DAILA](https://github.com/mahaloz/DAILA)
+
+All credit for the original study, experimental design, and challenge binaries belongs to their respective authors.
 
 ## 1. Prerequisites (Windows)
 - Docker Desktop running Linux containers (WSL 2 backend).
