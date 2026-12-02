@@ -1,0 +1,24 @@
+services:
+  ghidra:
+    build: .
+    image: reallm-ghidra:0.5.4-docker7
+    init: true
+    ports:
+      - "127.0.0.1:${NOVNC_PORT:-6080}:6080"
+    environment:
+      VNC_PASSWORD: "${VNC_PASSWORD:?Run prepare.py first}"
+      REALLM_OLLAMA_URL: "${REALLM_OLLAMA_URL:?Run prepare.py first}"
+      REALLM_ASSIGNED_BINARY: "${CHALLENGE:?Run prepare.py first}"
+      REALLM_ASSIGNED_PARTICIPANT: "${PARTICIPANT:?Run prepare.py first}"
+      REALLM_ASSIGNED_CONDITION: "${CONDITION:?Run prepare.py first}"
+      REALLM_RUN_ID: "${RUN_ID:?Run prepare.py first}"
+      REALLM_EXPECTED_SHA256: "${BINARY_SHA256:?Run prepare.py first}"
+      REALLM_COMPANION_SHA256: "${COMPANION_BINARY_SHA256:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - "./experiment_data/${RUN_ID}/logs:/home/analyst/reallm_logs"
+      - "./experiment_data/${RUN_ID}/project:/home/analyst/project"
+      - "./experiment_data/${RUN_ID}/challenge:/challenge:ro"
+    shm_size: 512m
+    stop_grace_period: 20s

@@ -1,0 +1,6 @@
+**
+!Dockerfile.analysis
+!coordinator/
+!coordinator/*.py
+!reallm_toolkit/
+!reallm_toolkit/*.py

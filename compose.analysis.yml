@@ -1,0 +1,16 @@
+services:
+  analysis:
+    build:
+      context: .
+      dockerfile: Dockerfile.analysis
+    image: reallm-research-analysis:1.2
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./experiment_data:/data:ro
+      - ./analysis_results:/results
+    environment:
+      REALLM_DATA: /data
+      REALLM_RESULTS: /results

@@ -1,0 +1,14 @@
+# Optional CPU-only inference. Use only if --backend container was selected.
+services:
+  ollama:
+    image: ollama/ollama:${OLLAMA_IMAGE_TAG:-0.35.0}
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+volumes:
+  ollama_models:
+    name: reallm_ollama_models
