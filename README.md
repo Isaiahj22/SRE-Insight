@@ -33,7 +33,11 @@ All credit for the original study, experimental design, and challenge binaries b
   for static analysis only, not execution. Keep the project on a local drive
   outside OneDrive when possible, to avoid synchronization of private logs.
 
-Extract the entire ZIP. In PowerShell, enter its `reallm-ghidra-docker` folder.
+```powershell
+git clone https://github.com/Isaiahj22/SRE-Insight.git
+cd SRE-Insight
+```
+
 Check that `docker version` shows both Client and Server and `docker compose version`
 works. Docker must be started before running these commands.
 
